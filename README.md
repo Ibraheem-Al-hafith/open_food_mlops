@@ -66,11 +66,11 @@ graph LR
 
 | Service | Internal | External | Purpose |
 |---------|----------|----------|---------|
-| FastAPI | 8000 | 1601 | Model inference API |
-| MLflow | 5000 | 1602 | Tracking + registry |
+| FastAPI | 8000 | 1051 | Model inference API |
+| MLflow | 5000 | 1050 | Tracking + registry |
 | Prometheus | 9090 | 1603 | Metrics scraping |
 | Pushgateway | 9091 | 1604 | Batch metrics |
-| Grafana | 3000 | 1605 | Dashboards |
+| Grafana | 3000 | 1053 | Dashboards |
 | Nginx | 80 | 1606 | Reverse proxy |
 
 ---

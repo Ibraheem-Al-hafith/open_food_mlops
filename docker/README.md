@@ -22,11 +22,11 @@ docker/
 
 | Port | Public | Service |
 |------|--------|---------|
-| 8000 | 1601 | FastAPI |
-| 5000 | 1602 | MLflow |
+| 8000 | 1051 | FastAPI |
+| 5000 | 1050 | MLflow |
 | 9090 | 1603 | Prometheus |
 | 9091 | 1604 | Pushgateway |
-| 3000 | 1605 | Grafana |
+| 3000 | 1053 | Grafana |
 | 80 | 1606 | Nginx (proxy) |
 
 ## 🧪 Usage
