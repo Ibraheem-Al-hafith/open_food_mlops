@@ -82,12 +82,15 @@ services:
       - "1053:3000"
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboard.json:/etc/grafana/dashboards/open_food.json:ro
     depends_on:
       - prometheus
     environment:
       GF_SERVER_DOMAIN: localhost
       GF_SERVER_ROOT_URL: "http://localhost:1606/grafana/"
       GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/open_food.json
   nginx:
     image:  nginx:alpine
     container_name: nginx

@@ -38,6 +38,23 @@ def push_drift_metrics(
         logger.warning("Failed to push drift metrics to Pushgateway: %s", e)
 
 
+def extract_drift_summary(report_dict: dict) -> tuple[float, float]:
+    """Return ``(dataset_drift, share_of_drifted_columns)`` from an Evidently report.
+
+    The dataset counts as drifted when the share reaches the report's ``drift_share``.
+
+    Raises:
+        RuntimeError: If the report has no drifted-columns metric.
+    """
+    for metric in report_dict.get("metrics", []):
+        if metric.get("metric_name", "").startswith("DriftedColumnsCount("):
+            share = float(metric["value"]["share"])
+            is_drifted = 1.0 if share >= float(metric["config"]["drift_share"]) else 0.0
+            return is_drifted, share
+
+    raise RuntimeError("Evidently report did not contain DriftedColumnsCount.")
+
+
 def generate_drift_reports(
     reference_path: str = str(settings.reference_data_path),
     current_path: str = str(settings.predictions_path),
@@ -65,14 +82,7 @@ def generate_drift_reports(
     report_file = reports_dir / f"data_drift_{datetime.date.today().isoformat()}.html"
     result.save_html(str(report_file))
 
-    report_dict = result.dict()
-    is_drifted, share_drifted = 0.0, 0.0
-
-    for metric in report_dict.get("metrics", []):
-        if metric.get("metric") == "DatasetDriftMetric":
-            is_drifted = 1.0 if metric.get("result", {}).get("dataset_drift") else 0.0
-            share_drifted = float(metric.get("result", {}).get("share_of_drifted_columns", 0.0))
-            break
+    is_drifted, share_drifted = extract_drift_summary(result.dict())
 
     push_drift_metrics(is_drifted, share_drifted, job_name=job_name, gateway_url=gateway_url)
     return report_file
