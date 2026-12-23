@@ -37,6 +37,27 @@ def push_performance_metrics(
         logger.error("Failed to push metrics to Pushgateway: %s", e)
 
 
+def align_nova_labels(truth: pd.Series, predictions: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Put ground truth and stored predictions on the public NOVA 1-4 scale.
+
+    The processed dataset stores zero-based classes (0-3), while the prediction
+    store holds NOVA groups (1-4). The encoding is fixed, never guessed from the
+    values, because a sample may not contain every class.
+
+    Raises:
+        ValueError: If either column is outside its expected range.
+    """
+    y_true = truth.astype(int) + 1
+    y_pred = predictions.astype(int)
+
+    if not y_true.between(1, 4).all():
+        raise ValueError("Ground truth labels must be zero-based classes (0-3).")
+    if not y_pred.between(1, 4).all():
+        raise ValueError("Stored predictions must be NOVA groups (1-4).")
+
+    return y_true, y_pred
+
+
 def evaluate_production_performance(
     predictions_path: str = str(settings.predictions_path),
     ground_truth_path: str = str(settings.ground_truth_path),
@@ -69,13 +90,7 @@ def evaluate_production_performance(
     if merged_df.empty:
         raise RuntimeError("No matching valid product_code records available for performance evaluation.")
 
-    y_true = merged_df["nova_group"].astype(int)
-    if y_true.max() > 3:
-        y_true = y_true - 1
-
-    y_pred = merged_df["prediction"].astype(int)
-    if y_pred.max() > 3:
-        y_pred = y_pred - 1
+    y_true, y_pred = align_nova_labels(merged_df["nova_group"], merged_df["prediction"])
 
     prod_macro_f1 = float(f1_score(y_true, y_pred, average="macro", zero_division=0))
     f1_ratio = prod_macro_f1 / baseline_f1 if baseline_f1 > 0 else 0.0
