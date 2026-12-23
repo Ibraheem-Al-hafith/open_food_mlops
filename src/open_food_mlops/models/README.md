@@ -23,7 +23,8 @@ models/
 │   ├── random_forest.py
 │   ├── logistic_regression.py
 │   ├── xgboost.py
-│   └── lightgbm.py
+│   ├── lightgbm.py
+│   └── catboost.py
 └── tuning/
     ├── base.py          # BaseTuner ABC + TuningResult
     └── optuna_tuner.py  # Optuna TPE implementation

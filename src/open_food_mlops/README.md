@@ -28,6 +28,8 @@ This package contains **all business logic**. Pipelines orchestrate it; serving 
 ## 🧪 Usage
 
 ```python
+import yaml
+
 from open_food_mlops.config.settings import settings
 from open_food_mlops.experiments.orchestrator import ExperimentOrchestrator
 from open_food_mlops.config.schemas import ExperimentPlan
@@ -55,3 +57,4 @@ print(result.champion.model_name)
 - [Models subsystem](./models/README.md)
 - [Features subsystem](./features/README.md)
 - [Data subsystem](./data/README.md)
+- [Architecture guide](../../docs/architecture.md)

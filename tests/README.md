@@ -1,5 +1,3 @@
-## `tests/README.md`
-
 # 🧪 Tests
 
 > Unit and integration test suites.
@@ -10,30 +8,20 @@ Guard the contracts of every module. Unit tests are fast and isolated; integrati
 
 ## 🧩 Structure
 
-```
-tests/
-├── unit/
-│   ├── conftest.py                    # Shared fixtures (synthetic data)
-│   ├── test_base.py                   # BaseModel contract
-│   ├── test_components.py             # Evaluator + selection engine
-│   ├── test_config.py                 # Pydantic schemas
-│   ├── test_data_provider.py          # Data splitting
-│   ├── test_factory.py                # create_model()
-│   ├── test_model_implementation.py   # Every registered model
-│   ├── test_optuna_tuner.py           # Tuning loop
-│   ├── test_registry.py               # @register mechanics
-│   └── test_specs.py                  # Search-space primitives
-└── integration/
-    └── test_pipeline.py               # End-to-end orchestrator run
-```
+- `unit/`: models, configuration, data handling, tuning, tracking and monitoring helpers
+- `serving/`: API, inference, prediction store and batch inference
+- `integration/`: orchestrator run on synthetic data
+- `test_ui_feature_contract.py`: keeps UI and model feature names aligned
 
 ## 🧪 Running
 
+From the repository root:
+
 ```bash
-pytest tests/unit -v               # fast, isolated
-pytest tests/integration -v        # slower, full pipeline
-pytest tests/ -v                   # everything
+PYTHONPATH=src:ui:. uv run pytest tests -q
 ```
+
+The UI's own tests are in [`ui/`](../ui/README.md). See [development](../docs/development.md#tests).
 
 ## 🔌 Contract
 

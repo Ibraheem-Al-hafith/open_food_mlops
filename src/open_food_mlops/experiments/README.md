@@ -31,7 +31,7 @@ SelectionResult(
 
 The orchestrator:
 1. Loads and splits data
-2. For each enabled model: tunes (optional) → cross-validates → refits on full train
+2. For each enabled model: tunes (optional) → scores with the configured validation method → refits on the training partition
 3. Applies quality gates
 4. Promotes the champion to `open_food_champion@production`
 
@@ -49,7 +49,7 @@ print(result.champion.model_name, result.champion.metrics)
 
 ## ⚙️ Design Decisions
 
-- **Single refit on full training data** — no duplicate computation after CV.
+- **Single refit on the training partition** after validation.
 - **Quality gates before ranking** — a model that misses a gate can't be champion.
 - **MLflow alias over stage** — `production` alias is the modern governance primitive.
 - **`NovaPipelineWrapper` on promotion** — bundles feature pipeline + estimator into one PyFunc.

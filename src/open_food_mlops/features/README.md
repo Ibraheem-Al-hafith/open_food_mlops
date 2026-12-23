@@ -39,6 +39,8 @@ X_train_t = pipeline.fit_transform(X_train)
 X_test_t  = pipeline.transform(X_test)
 ```
 
+The current pipeline is the identity transformer followed by a column selector, both assembled in `builder.py`.
+
 ## 🚧 What Does NOT Belong Here
 
 - Model training → `models/`
