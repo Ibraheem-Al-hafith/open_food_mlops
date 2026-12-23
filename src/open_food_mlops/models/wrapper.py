@@ -20,15 +20,27 @@ class NovaPipelineWrapper(mlflow.pyfunc.PythonModel):
         self.pipeline = pipeline
         self.model = model
 
+    def _estimator(self) -> Any:
+        """Un-nest the underlying scikit-learn estimator from our model adapter."""
+        estimator = getattr(self.model, "estimator_", self.model)
+        return getattr(self.model, "model", estimator)
+
+    @property
+    def classes_(self) -> np.ndarray:
+        """Class labels, in the column order of :meth:`predict_proba`."""
+        return self._estimator().classes_
+
+    def predict_proba(self, model_input: pd.DataFrame) -> np.ndarray:
+        """Transform input features and return class probabilities."""
+        return self._estimator().predict_proba(self.pipeline.transform(model_input))
+
     def predict(
         self, context: mlflow.pyfunc.PythonModelContext, model_input: pd.DataFrame
     ) -> np.ndarray:
         """Transform input features and compute class predictions safely."""
         transformed_input = self.pipeline.transform(model_input)
 
-        # Un-nest underlying scikit-learn estimator if using custom model wrapper
-        estimator = getattr(self.model, "estimator_", self.model)
-        estimator = getattr(self.model, "model", estimator)
+        estimator = self._estimator()
 
         if hasattr(estimator, "predict_proba"):
             probs = estimator.predict_proba(transformed_input)
