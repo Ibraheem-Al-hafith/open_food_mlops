@@ -7,10 +7,8 @@ import pandas as pd
 
 from open_food_mlops.config.features import FEATURE_COLUMNS
 from open_food_mlops.config.settings import settings
-from pipelines.batch_inference_flow import (
-    extract_batch_predictions,
-    load_champion_model,
-)
+from serving.inference import predict_with_confidence
+from serving.model_loader import load_champion_model
 
 REFERENCE_PATH = settings.reference_data_path
 OUTPUT_PATH = settings.reference_predictions_path
@@ -57,7 +55,7 @@ def generate_reference_predictions() -> None:
     print(f"Champion model: {run_id}")
     print("Running inference...")
 
-    raw_predictions, probabilities = extract_batch_predictions(
+    raw_predictions, probabilities = predict_with_confidence(
         model,
         feature_df,
     )

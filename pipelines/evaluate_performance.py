@@ -13,25 +13,11 @@ from sklearn.metrics import f1_score
 
 from open_food_mlops.config.settings import settings
 from open_food_mlops.utils.logger import setup_logging
-from serving.prediction_store import PredictionStore
+from monitoring.predictions import load_predictions_dataframe
 
 logger = logging.getLogger(__name__)
 
 DEGRADATION_THRESHOLD = 0.85
-
-
-def load_predictions_dataframe(predictions_path: str | Path) -> pd.DataFrame:
-    """Load predictions seamlessly from either a SQLite store or Parquet file."""
-    path = Path(predictions_path)
-    if not path.exists():
-        raise FileNotFoundError(f"Prediction store non-existent: {path}")
-
-    if path.suffix in [".db", ".sqlite"]:
-        logger.info("Loading predictions from SQLite database: %s", path)
-        return PredictionStore(db_path=path).read_predictions_dataframe()
-
-    logger.info("Loading predictions from Parquet file: %s", path)
-    return pd.read_parquet(path)
 
 
 def push_performance_metrics(

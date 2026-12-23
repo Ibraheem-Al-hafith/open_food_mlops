@@ -4,26 +4,8 @@ import argparse
 import sys
 import uvicorn
 
-from open_food_mlops.config.schemas import ExperimentPlan
-from open_food_mlops.experiments.orchestrator import ExperimentOrchestrator
+from open_food_mlops.experiments.runner import run_experiment as run_training
 from open_food_mlops.utils.logger import setup_logging
-import yaml
-
-
-def run_training(config_path: str) -> None:
-    """Execute MLOps orchestrator experiment execution."""
-    setup_logging()
-    with open(config_path, "r", encoding="utf-8") as f:
-        raw_config = yaml.safe_load(f)
-
-    plan = ExperimentPlan(**raw_config)
-    orchestrator = ExperimentOrchestrator(plan)
-    selection_result = orchestrator.run()
-
-    if selection_result.champion:
-        print(f"Pipeline Succeeded! Winner: {selection_result.champion.model_name}")
-    else:
-        print("Pipeline Execution Completed: No models passed quality gates.")
 
 
 def run_server(host: str, port: int) -> None:

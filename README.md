@@ -2,7 +2,7 @@
 
 > End-to-end MLOps pipeline for predicting NOVA food processing groups from nutritional data — from ingestion to production serving, monitoring, and drift detection.
 
-[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![MLflow](https://img.shields.io/badge/MLflow-tracking-blue)](https://mlflow.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-serving-009688)](https://fastapi.tiangolo.com/)
@@ -79,7 +79,7 @@ graph LR
 
 ### Prerequisites
 
-- Python **3.11+**
+- Python **3.12+**
 - Docker & Docker Compose
 - `uv` (recommended) or `pip`
 
@@ -100,7 +100,7 @@ Create a `.env` at the project root:
 
 ```env
 APP_ENV=development
-MLFLOW_TRACKING_URI=http://localhost:1602
+MLFLOW_TRACKING_URI=http://localhost:1050
 PUSHGATEWAY_URL=http://localhost:1604
 ```
 
@@ -155,7 +155,7 @@ docker compose up --build
 
 Then visit:
 
-- API docs → http://localhost:1601/docs
+- API docs → http://localhost:1051/docs
 - MLflow → http://localhost:1606/mlflow/
 - Grafana → http://localhost:1606/grafana/
 - Prometheus → http://localhost:1603
@@ -167,7 +167,7 @@ Then visit:
 ### `POST /v1/predict`
 
 ```bash
-curl -X POST http://localhost:1601/v1/predict \
+curl -X POST http://localhost:1051/v1/predict \
   -H "Content-Type: application/json" \
   -d '{
     "product_code": "3017620422003",

@@ -2,7 +2,6 @@
 
 import pandas as pd
 import pytest
-#from open_food_mlops.data.providers import TabularDataProvider, DataPartitionConfig, HoldoutTestConfig, ValidationConfig, ValidationMethod
 from open_food_mlops.evaluation.evaluator import Evaluator
 from open_food_mlops.experiments.selection import (
     CandidateResult,
