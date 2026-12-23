@@ -59,9 +59,9 @@ def monitoring_pipeline():
     print("="*50)
     
     # Run tasks (Prefect handles the execution graph and retries)
-    task_evaluate_performance()
     task_check_feature_drift()
     task_check_prediction_drift()
+    task_evaluate_performance()
     
     print("="*50)
     print("🎉 ALL MONITORING CHECKS COMPLETED SUCCESSFULLY")

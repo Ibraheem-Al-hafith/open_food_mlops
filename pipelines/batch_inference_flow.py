@@ -64,7 +64,8 @@ def run_batch_inference(
 
     # Canonical Feature Extraction & Sanitization
     feature_df = df[FEATURE_COLUMNS].copy().astype(float)
-    feature_df = feature_df.replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    # Keep gaps as NaN, as training saw them: a missing value is not a measured zero.
+    feature_df = feature_df.replace([np.inf, -np.inf], np.nan)
 
     model, run_id = load_champion_model(
         tracking_uri=settings.mlflow_tracking_uri,

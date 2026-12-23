@@ -171,6 +171,11 @@ curl -X POST http://localhost:1051/v1/predict \
   -H "Content-Type: application/json" \
   -d '{
     "product_code": "3017620422003",
+    "energy_100g": 2300.0,
+    "saturated-fat_100g": 10.6,
+    "sugars_100g": 56.0,
+    "fiber_100g": 0.0,
+    "additives_n": 1,
     "added-sugars_100g": 5.0,
     "fat_100g": 30.0,
     "proteins_100g": 6.0,

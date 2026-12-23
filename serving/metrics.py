@@ -6,7 +6,7 @@ import time
 from typing import Callable
 
 from fastapi import FastAPI, Request, Response
-from prometheus_client import Gauge, Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
 HTTP_REQUESTS_TOTAL = Counter(
     "http_requests_total",
@@ -29,16 +29,6 @@ PREDICTION_COUNTER = Counter(
 PREDICTION_LATENCY = Histogram(
     "model_prediction_duration_seconds",
     "Time spent running model prediction logic in seconds",
-)
-
-MODEL_PRODUCTION_MACRO_F1 = Gauge(
-    "model_production_macro_f1",
-    "Calculated production Macro-F1 score against delayed ground truth labels",
-)
-
-MODEL_DEGRADATION_RATIO = Gauge(
-    "model_degradation_ratio",
-    "Ratio of current production Macro-F1 over baseline champion training Macro-F1",
 )
 
 
