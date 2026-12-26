@@ -22,6 +22,7 @@ The `objective` function takes a dictionary of parameters and returns a float (t
 from __future__ import annotations
 
 import logging
+import random
 from typing import Any, Callable
 
 from .base import BaseTuner, TuningResult
@@ -99,35 +100,7 @@ class MyCustomTuner(BaseTuner):
 
 ## How to Use Your Tuner
 
-Because tuners are instantiated directly by the pipeline orchestrator rather than a global registry, you simply pass your custom tuner class into the pipeline configuration or orchestrator initialization.
-
-```python
-# Example usage in your pipeline orchestrator
-from tuning.my_custom_tuner import MyCustomTuner
-from models.implementations.lightgbm import LightGBMModel
-
-# 1. Define the search space (usually fetched via model_class.get_search_space())
-search_space = LightGBMModel.get_search_space()
-
-# 2. Instantiate your custom tuner
-tuner = MyCustomTuner(
-    model_class=LightGBMModel,
-    search_space=search_space,
-    n_trials=50,
-    my_custom_argument="fast_mode"
-)
-
-# 3. Define the objective function (usually handled by the orchestrator)
-def objective(params: dict) -> float:
-    model = LightGBMModel(params)
-    model.fit(X_train, y_train)
-    return model.evaluate(X_val, y_val)
-
-# 4. Run optimization
-result = tuner.optimize(objective)
-print(f"Best Params: {result.best_params}")
-print(f"Best Score: {result.best_score}")
-```
+The orchestrator creates `OptunaTuner` directly in [`experiments/orchestrator.py`](../../experiments/orchestrator.py). To use another tuner, change that call; setting `tuning.method` in YAML does not select a tuner class.
 
 ### 💡 Golden Rules for Tuners
 1. **Respect the `SearchSpace`**: Use the `type` attribute (`"int"`, `"float"`, `"categorical"`) of the specs in `self.search_space` to know how to sample parameters.

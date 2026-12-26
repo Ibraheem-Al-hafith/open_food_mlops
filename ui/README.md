@@ -1,11 +1,10 @@
 # NOVA classifier UI
 
-Gradio front-end for the serving API. Self-contained: own image, own requirements, own tests.
+Gradio front-end for the serving API. Self-contained: own image (`docker/Dockerfile.ui`), own requirements, own tests.
 It only talks to the API over HTTP (`UI_API_URL`).
 
 ```
 ui/
-├── Dockerfile
 ├── requirements.txt
 ├── pytest.ini
 ├── food_ui/        # application package (python -m food_ui.app)
@@ -16,9 +15,8 @@ ui/
 
 ```bash
 cd ui
-pip install -r requirements.txt pytest
-UI_API_URL=http://localhost:1051 python -m food_ui.app      # http://localhost:7860
-pytest                                                       # UI tests only
+UI_API_URL=http://localhost:1051 uv run --with-requirements requirements.txt python -m food_ui.app  # port 7860
+uv run --with-requirements requirements.txt --with pytest pytest                                  # UI tests
 ```
 
 ## Settings (`UI_*` environment variables)

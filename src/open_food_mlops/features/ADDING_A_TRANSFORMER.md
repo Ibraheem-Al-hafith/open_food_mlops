@@ -134,13 +134,17 @@ def get_feature_pipeline() -> FeaturePipeline:
 
 ---
 
+In this repository, keep the existing identity and column selector entries in `builder.py` and append your transformer after them. The names and columns here are illustrative.
+
+---
+
 ## Step 3: Verify It Works!
 
 You can quickly test your new pipeline in a Python script or Jupyter Notebook to ensure everything connects properly:
 
 ```python
 import pandas as pd
-from builder import get_feature_pipeline
+from open_food_mlops.features.builder import get_feature_pipeline
 
 # 1. Create some dummy data
 X_train = pd.DataFrame({

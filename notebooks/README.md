@@ -23,7 +23,7 @@ Scratch space for research, PoC work, and manual model maintenance. **Notebooks 
 ## 🧪 Usage
 
 ```bash
-jupyter lab notebooks/
+uv run --with jupyterlab jupyter lab notebooks/
 ```
 
 ## ⚙️ Design Decisions

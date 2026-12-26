@@ -24,7 +24,7 @@ config/
 ## 🧪 Usage
 
 ```bash
-python main.py train --config config/experiment.yaml
+PYTHONPATH=src:. uv run python main.py train --config config/experiment.yaml
 ```
 
 Adding a new model to the experiment:
@@ -54,5 +54,6 @@ models:
 
 ## 🔗 Related
 
+- [Pipeline guide: configuring experiments](../docs/pipeline-guide.md#2-configure-the-experiment)
 - [Settings singleton](../src/open_food_mlops/config/settings.py)
 - [Pydantic schemas](../src/open_food_mlops/config/schemas.py)
