@@ -1,0 +1,11 @@
+# Keep local files out of the build context
+.git
+.venv
+.env
+data
+mlflow
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+*.zip
+*.patch
