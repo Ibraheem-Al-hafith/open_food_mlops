@@ -13,12 +13,16 @@ Each stored prediction has a UTC timestamp, product code, predicted group, proba
 
 ## Run
 
+With the stack running, run the checks inside the worker container, which already has the right paths and service addresses:
+
 ```bash
-uv run python pipelines/monitoring_flow.py      # all checks
-uv run python monitoring/evidently_report.py    # feature drift
-uv run python pipelines/prediction_drift.py     # prediction drift
-uv run python pipelines/evaluate_performance.py # performance
+docker compose exec prefect-worker python -m pipelines.monitoring_flow      # all checks
+docker compose exec prefect-worker python -m monitoring.evidently_report    # feature drift
+docker compose exec prefect-worker python -m pipelines.prediction_drift     # prediction drift
+docker compose exec prefect-worker python -m pipelines.evaluate_performance # performance
 ```
+
+To run without the containers, first set `PYTHONPATH=src:.`, use `uv run python -m ...`, and set `PUSHGATEWAY_URL=http://localhost:1604` in `.env`. Files created by the containers may not be writable by your user.
 
 The flow retries each task twice. A task that still fails stops the flow, so later checks do not run.
 
@@ -62,7 +66,7 @@ The first four come from the API, which Prometheus scrapes every 15 seconds. The
 
 ## Grafana
 
-Compose provisions the Prometheus data source and [`dashboard.json`](../monitoring/dashboard.json) automatically, at port 1053 or `/grafana/` through Nginx. Panels cover degradation ratio, macro F1, drift share, drift flag, request rate, P95 latency, 5xx rate and prediction volume.
+Compose provisions the Prometheus data source and [`dashboard.json`](../monitoring/dashboard.json) automatically, at port 1053 or `/grafana/` through Nginx. Panels cover degradation ratio, macro F1, drift share, feature and prediction drift flags, request rate, P95 latency, 5xx rate and prediction volume.
 
 ## Reading the signals
 

@@ -79,28 +79,29 @@
       "title": "📈 API Request Rate (RPS)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
-      "targets": [{ "expr": "sum(rate(http_requests_total[5m]))", "refId": "A", "legendFormat": "Requests/sec" }]
+      "targets": [{ "expr": "sum(rate(http_requests_total{endpoint!~\".*/health\"}[5m])) or vector(0)", "refId": "A", "legendFormat": "Requests/sec" }]
     },
     {
       "title": "⏱️ P95 API Latency",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
-      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))", "refId": "A", "legendFormat": "P95 Latency" }],
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{endpoint!~\".*/health\"}[5m])) by (le))", "refId": "A", "legendFormat": "P95 Latency" }],
       "fieldConfig": { "defaults": { "unit": "s" } }
     },
     {
       "title": "❌ API Error Rate (5xx)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
-      "targets": [{ "expr": "100 * sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))", "refId": "A", "legendFormat": "Error %" }],
+      "targets": [{ "expr": "100 * (sum(rate(http_requests_total{status_code=~\"5..\", endpoint!~\".*/health\"}[5m])) or vector(0)) / sum(rate(http_requests_total{endpoint!~\".*/health\"}[5m]))", "refId": "A", "legendFormat": "Error %" }],
       "fieldConfig": { "defaults": { "unit": "percent" } }
     },
     {
       "title": "📦 Prediction Volume",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
-      "targets": [{ "expr": "sum(rate(model_predictions_total[5m]))", "refId": "A", "legendFormat": "Predictions/sec" }]
-    }
+      "targets": [{ "expr": "sum(rate(model_predictions_total[5m])) or vector(0)", "refId": "A", "legendFormat": "Predictions/sec" }]
+    },
+    {"title": "🔀 Prediction Drift Flag", "type": "stat", "gridPos": {"h": 8, "w": 24, "x": 0, "y": 24}, "targets": [{"expr": "evidently_prediction_drift", "refId": "A"}], "fieldConfig": {"defaults": {"mappings": [{"options": {"0": {"text": "STABLE"}}, "type": "value"}, {"options": {"1": {"text": "DRIFT DETECTED"}}, "type": "value"}], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]}}}}
   ],
   "refresh": "10s",
   "schemaVersion": 38,
