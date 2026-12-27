@@ -1,11 +1,12 @@
-FROM python:3.12-slim
+# Pinned so a moved tag cannot invalidate the cache. Update on purpose.
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 
 # Install uv from the official Astral image
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:latest@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /bin/
 
 # Install MLflow using uv with caching enabled for offline/limited network resilience
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv pip install --system --no-cache mlflow==3.15.2 "anyio<4"
+    uv pip install --system mlflow==3.15.2 "anyio<4"
 
 WORKDIR /mlflow
 
