@@ -23,6 +23,12 @@ Research such as [Arora et al., *Application of machine learning to predict food
 | Monitoring | Stores predictions, measures feature and prediction drift with Evidently, evaluates against labels |
 | Operations | Prometheus, Grafana, a Prefect schedule, Docker Compose, Nginx and GitHub Actions |
 
+## Project Demo
+
+[![Open Food MLOps Demo](https://img.youtube.com/vi/p0lYkKFoIi0/maxresdefault.jpg)](https://www.youtube.com/watch?v=p0lYkKFoIi0)
+
+*Click the thumbnail to watch the project demonstration.*
+
 ## Architecture
 
 ```mermaid
